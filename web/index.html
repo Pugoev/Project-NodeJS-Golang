@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>GREEN API Test (Go)</title>
+</head>
+<body>
+<h2>GREEN API — тестовое задание (Go)</h2>
+
+<label>idInstance</label>
+<input id="idInstance" type="text"><br>
+
+<label>ApiTokenInstance</label>
+<input id="apiTokenInstance" type="text"><br>
+
+<button onclick="send('/getSettings')">getSettings</button>
+<button onclick="send('/getStateInstance')">getStateInstance</button><br><br>
+
+<input id="phone" type="text" placeholder="79998887766"><br>
+<input id="message" type="text" placeholder="Hello"><br>
+<button onclick="send('/sendMessage')">sendMessage</button><br><br>
+
+<input id="filePhone" type="text" placeholder="79998887766"><br>
+<input id="fileUrl" type="text" placeholder="https://example.com/img.png"><br>
+<button onclick="send('/sendFileByUrl')">sendFileByUrl</button><br><br>
+
+<h3>Ответ:</h3>
+<pre id="response"></pre>
+
+<script>
+    async function send(endpoint) {
+        const body = {
+            idInstance: document.getElementById("idInstance").value,
+            apiTokenInstance: document.getElementById("apiTokenInstance").value,
+            phone: document.getElementById("phone").value || document.getElementById("filePhone").value,
+            message: document.getElementById("message").value,
+            fileUrl: document.getElementById("fileUrl").value
+        };
+        const res = await fetch(endpoint, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(body)
+        });
+        document.getElementById("response").innerText = await res.text();
+    }
+</script>
+</body>
+</html>
